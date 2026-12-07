@@ -326,37 +326,9 @@ const IMG = {
   "wited-3": "img/wited-3.png"
 };
 
-/* Orden: lo más fuerte para un rol en equipo de producto primero.
+/* Orden: del proyecto más reciente al más antiguo.
    testimonio: { texto, autor, cargo } — se muestra solo si está completo. */
 const proyectos = [
-{
-  id:"talux", meta:"Marketplace · 3 superficies · Freelance", nombre:"Talux", bajada:"Plataforma de staffing de talento para eventos",
-  thumb:"talux-1",
-  resumen:"3 superficies, 1 sistema: app de talento, web de agencia y admin, con pagos, multas y claims.",
-  tldr:[
-    ["Rol","Diseño end-to-end de la app de talento y del panel de administración, como freelance vía la agencia Marea."],
-    ["Qué hice","UI Kit desde cero para las 3 superficies, módulos de pagos, multas y claims, y terminología unificada en inglés."],
-    ["Estado","Diseño entregado en alta fidelidad y validado con el PM y el cliente en cada sprint. El producto está en desarrollo."]
-  ],
-  testimonio:null,
-  contexto:"Talux conecta talento de eventos (staff, promotores, personal de logística) con agencias que necesitan cubrir turnos puntuales. Como freelance —vía la agencia Marea— diseñé dos de las tres superficies del producto de punta a punta, la app móvil del talento y el panel de administración, y ajusté el dashboard web de la agencia para que las tres funcionaran como un solo producto.",
-  problema:"El producto no contaba con un sistema de diseño consolidado ni con terminología consistente entre superficies (¿“shift”, “job” u “offer”? ¿“dispute” o “claim”?). Tampoco existían flujos definidos para pagos, multas y disputas: piezas críticas en una plataforma que mueve dinero entre agencias y talento.",
-  objetivo:["Construir un sistema de diseño único y reutilizable para las tres superficies del producto.","Unificar el lenguaje y la terminología del producto en inglés.","Diseñar los flujos de pagos, multas y disputas, y la verificación de agencias en Talux Admin, de forma clara y confiable para usuarios que dependen de ellos para trabajar y cobrar."],
-  rol:["Construcción del UI Kit y design system desde cero.","Diseño end-to-end de la app de talento y del panel de administración (Talux Admin).","Ajustes al dashboard web de agencia para mantener la consistencia entre las tres superficies.","Colaboración directa con el PM en cada etapa de validación, desde wireframes hasta diseño final."],
-  pasos:[
-    ["Punto de partida","Me incorporé al proyecto con el dashboard web de agencia ya diseñado, pero sin un sistema de diseño consolidado detrás. Mi primera tarea fue construir el UI Kit de Talux desde cero —componentes, tipografía, paleta y convenciones de nomenclatura en Figma— para tener una base reutilizable antes de diseñar cualquier flujo nuevo."],
-    ["Sprint 1 — App de talento","Diseñé los wireframes completos del flujo de la app (registro/login, perfil, pagos, bookings, rewards, configuración, chat), los revisé con el PM y los presenté al cliente para su aprobación antes de avanzar a alta fidelidad. Solo con el visto bueno de todas las partes pasé a la etapa final."],
-    ["Sprint 2 — Talux Admin","Repetí el mismo proceso —wireframes, revisión con el PM, aprobación del cliente, alta fidelidad— para el panel de administración: dashboard, vista de agencias y de talentos (ofertas, asistencia, multas, suspensiones), flujo de claims (reporte, respuesta, resolución), payments, verificación KYB de agencias y configuración (FAQs, comisiones, créditos, términos). Cerré con la estructura de correos transaccionales para agencia y talento."],
-    ["Ajuste retroactivo al diseño web de agencia","Una vez resueltos app y admin, el PM identificó que las historias de usuario originales del dashboard de agencia no contemplaban aspectos que sí se habían incorporado en las otras dos superficies. Volví sobre un diseño que se consideraba cerrado y lo ajusté para mantener la consistencia funcional entre las tres partes del producto."],
-    ["Integración con Stripe en el onboarding","La verificación de identidad y de cuenta bancaria la resuelve Stripe (Identity y Connect). Mi trabajo fue diseñar lo que el talento ve alrededor de ese proceso: el punto de entrada antes de ir a Stripe, el retorno a la app y los estados de carga y error, para que salir y volver de un servicio externo no se sintiera como un corte en la experiencia."],
-    ["Pagos, multas y claims","Diseñé el módulo de Payments con separación clara entre ingresos (earnings) y descuentos (multas), estados diferenciados (Pending, Awaiting balance, Fined, Reversed) y el flujo completo de disputa: desde que la agencia reporta un no-show hasta la resolución del admin (a favor del talento, de la agencia, o dividiendo el monto)."]
-  ],
-  pantallas:[["Payments","App de talento: ingresos, multas pendientes y aplicación de créditos"],["Claims","Talux Admin: resolución de una disputa"],["UI Kit","Botones, tags, modales y card"]],
-  desafio:["Diseñar tres superficies de un mismo producto en momentos distintos, sin retrabajar cada vez que aparecía información nueva desde una superficie ya resuelta, y sostener la coherencia del sistema y del vocabulario a medida que el alcance se iba precisando."],
-  solucion:["Además del UI Kit compartido, mantuve trazabilidad de las decisiones de cada sprint para identificar rápido dónde impactaba un cambio. Eso hizo posible ajustar el diseño de agencia cuando surgió la necesidad, en vez de rediseñarlo desde cero."],
-  impacto:["Un UI Kit compartido por las 3 superficies: app móvil, web de agencia y admin.","Terminología del producto unificada y documentada en las tres superficies.","Módulos de pagos, multas, claims y verificación KYB entregados en alta fidelidad y validados con el PM y el cliente."],
-  aprendizajes:["En plataformas con múltiples roles, el lenguaje del producto es tan crítico como la interfaz.","Trabajar con reglas de negocio que evolucionan en tiempo real exige documentación viva y comunicación constante con el equipo de producto.","Diseñar por sprints, una superficie a la vez, requiere volver atrás con criterio: la trazabilidad de decisiones es lo que permite ajustar una parte ya cerrada sin rediseñarla."]
-},
 {
   id:"wited", meta:"B2B SaaS · Design system · Freelance", nombre:"Wited", bajada:"Portal de Microacademias para gestionar estudiantes, progreso y pagos",
   thumb:"wited-portada",
@@ -389,6 +361,34 @@ const proyectos = [
   impacto:["Portal diseñado de punta a punta: inicio con indicadores, progreso y ficha del estudiante, alta de estudiantes (uno a uno y por CSV), pagos con historial, temario curricular, configuración y acceso.","Flujos de pago para varios países, con pasarelas, transferencia con comprobante y cupones.","Design system con variables nombradas igual que el CSS del equipo, y más de 50 registros de decisiones, cambios y handoffs."],
   ia:["Usé Claude Design, Claude y Figma MCP para prototipar, construir componentes y documentar decisiones. Yo definí las reglas, curé cada resultado y validé que respetara el sistema y la documentación."],
   aprendizajes:["Con documentación en evolución, lo más valioso fue dejar cada decisión registrada y cada duda convertida en una pregunta concreta con una propuesta. Eso mantuvo las revisiones cortas y evitó rehacer pantallas.","Aprendí a trabajar con frameworks: entendí cómo se organizan los componentes de PrimeVue y cómo Tailwind define espaciado, tipografía y color. Con eso diseñé con los mismos componentes y reglas que usa el equipo de desarrollo, nombré las variables igual que en su CSS y evité crear componentes que ya existían en la librería."]
+},
+{
+  id:"talux", meta:"Marketplace · 3 superficies · Freelance", nombre:"Talux", bajada:"Plataforma de staffing de talento para eventos",
+  thumb:"talux-1",
+  resumen:"3 superficies, 1 sistema: app de talento, web de agencia y admin, con pagos, multas y claims.",
+  tldr:[
+    ["Rol","Diseño end-to-end de la app de talento y del panel de administración, como freelance vía la agencia Marea."],
+    ["Qué hice","UI Kit desde cero para las 3 superficies, módulos de pagos, multas y claims, y terminología unificada en inglés."],
+    ["Estado","Diseño entregado en alta fidelidad y validado con el PM y el cliente en cada sprint. El producto está en desarrollo."]
+  ],
+  testimonio:null,
+  contexto:"Talux conecta talento de eventos (staff, promotores, personal de logística) con agencias que necesitan cubrir turnos puntuales. Como freelance —vía la agencia Marea— diseñé dos de las tres superficies del producto de punta a punta, la app móvil del talento y el panel de administración, y ajusté el dashboard web de la agencia para que las tres funcionaran como un solo producto.",
+  problema:"El producto no contaba con un sistema de diseño consolidado ni con terminología consistente entre superficies (¿“shift”, “job” u “offer”? ¿“dispute” o “claim”?). Tampoco existían flujos definidos para pagos, multas y disputas: piezas críticas en una plataforma que mueve dinero entre agencias y talento.",
+  objetivo:["Construir un sistema de diseño único y reutilizable para las tres superficies del producto.","Unificar el lenguaje y la terminología del producto en inglés.","Diseñar los flujos de pagos, multas y disputas, y la verificación de agencias en Talux Admin, de forma clara y confiable para usuarios que dependen de ellos para trabajar y cobrar."],
+  rol:["Construcción del UI Kit y design system desde cero.","Diseño end-to-end de la app de talento y del panel de administración (Talux Admin).","Ajustes al dashboard web de agencia para mantener la consistencia entre las tres superficies.","Colaboración directa con el PM en cada etapa de validación, desde wireframes hasta diseño final."],
+  pasos:[
+    ["Punto de partida","Me incorporé al proyecto con el dashboard web de agencia ya diseñado, pero sin un sistema de diseño consolidado detrás. Mi primera tarea fue construir el UI Kit de Talux desde cero —componentes, tipografía, paleta y convenciones de nomenclatura en Figma— para tener una base reutilizable antes de diseñar cualquier flujo nuevo."],
+    ["Sprint 1 — App de talento","Diseñé los wireframes completos del flujo de la app (registro/login, perfil, pagos, bookings, rewards, configuración, chat), los revisé con el PM y los presenté al cliente para su aprobación antes de avanzar a alta fidelidad. Solo con el visto bueno de todas las partes pasé a la etapa final."],
+    ["Sprint 2 — Talux Admin","Repetí el mismo proceso —wireframes, revisión con el PM, aprobación del cliente, alta fidelidad— para el panel de administración: dashboard, vista de agencias y de talentos (ofertas, asistencia, multas, suspensiones), flujo de claims (reporte, respuesta, resolución), payments, verificación KYB de agencias y configuración (FAQs, comisiones, créditos, términos). Cerré con la estructura de correos transaccionales para agencia y talento."],
+    ["Ajuste retroactivo al diseño web de agencia","Una vez resueltos app y admin, el PM identificó que las historias de usuario originales del dashboard de agencia no contemplaban aspectos que sí se habían incorporado en las otras dos superficies. Volví sobre un diseño que se consideraba cerrado y lo ajusté para mantener la consistencia funcional entre las tres partes del producto."],
+    ["Integración con Stripe en el onboarding","La verificación de identidad y de cuenta bancaria la resuelve Stripe (Identity y Connect). Mi trabajo fue diseñar lo que el talento ve alrededor de ese proceso: el punto de entrada antes de ir a Stripe, el retorno a la app y los estados de carga y error, para que salir y volver de un servicio externo no se sintiera como un corte en la experiencia."],
+    ["Pagos, multas y claims","Diseñé el módulo de Payments con separación clara entre ingresos (earnings) y descuentos (multas), estados diferenciados (Pending, Awaiting balance, Fined, Reversed) y el flujo completo de disputa: desde que la agencia reporta un no-show hasta la resolución del admin (a favor del talento, de la agencia, o dividiendo el monto)."]
+  ],
+  pantallas:[["Payments","App de talento: ingresos, multas pendientes y aplicación de créditos"],["Claims","Talux Admin: resolución de una disputa"],["UI Kit","Botones, tags, modales y card"]],
+  desafio:["Diseñar tres superficies de un mismo producto en momentos distintos, sin retrabajar cada vez que aparecía información nueva desde una superficie ya resuelta, y sostener la coherencia del sistema y del vocabulario a medida que el alcance se iba precisando."],
+  solucion:["Además del UI Kit compartido, mantuve trazabilidad de las decisiones de cada sprint para identificar rápido dónde impactaba un cambio. Eso hizo posible ajustar el diseño de agencia cuando surgió la necesidad, en vez de rediseñarlo desde cero."],
+  impacto:["Un UI Kit compartido por las 3 superficies: app móvil, web de agencia y admin.","Terminología del producto unificada y documentada en las tres superficies.","Módulos de pagos, multas, claims y verificación KYB entregados en alta fidelidad y validados con el PM y el cliente."],
+  aprendizajes:["En plataformas con múltiples roles, el lenguaje del producto es tan crítico como la interfaz.","Trabajar con reglas de negocio que evolucionan en tiempo real exige documentación viva y comunicación constante con el equipo de producto.","Diseñar por sprints, una superficie a la vez, requiere volver atrás con criterio: la trazabilidad de decisiones es lo que permite ajustar una parte ya cerrada sin rediseñarla."]
 },
 {
   id:"ayreviews", meta:"B2B SaaS · Datos · IA", nombre:"Ayreviews", bajada:"Módulo de encuestas y feedback",
