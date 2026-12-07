@@ -369,21 +369,19 @@ const proyectos = [
   testimonio:null,
   contexto:"Wited es un colegio online con servicio de reforzamiento. Trabaja con microacademias aliadas en varios países de Latinoamérica: minicolegios que acompañan a grupos reducidos de estudiantes para que obtengan una certificación de Estados Unidos.",
   problema:"El portal busca que cada microacademia se autogestione, con datos densos (notas, avance, estados de pago), distintos países y monedas, y reglas de negocio que se iban precisando durante el diseño.",
-  objetivo:["¿A qué estudiante tengo que contactar hoy?","¿Quién tiene un pago por vencer o vencido?","¿Cómo agrego estudiantes y cómo los pago?"],
+  objetivo:["Permitir que cada microacademia sepa a qué estudiante contactar hoy, sin pedirle ayuda a Wited.","Mostrar con claridad quién tiene un pago por vencer o vencido.","Simplificar cómo se agregan los estudiantes y cómo se pagan."],
   rol:["Product Designer UX/UI (freelance), con la Product Owner de Wited como contraparte.","Flujos de producto para web de escritorio: inicio con indicadores, progreso y ficha del estudiante, alta de estudiantes (uno a uno y por CSV), pagos con historial, temario curricular, configuración y acceso.","Design system en Figma sobre PrimeVue (tema Lara) y Tailwind, y documentación para desarrollo.","Herramientas: Figma, Claude Design, Claude y Figma MCP."],
   pasos:[
     ["Entender el sistema antes de diseñar","Partí por la definición funcional y las notas del kickoff, y armé un mapa de pantallas y pasos para acordar el camino principal de cada flujo."],
     ["Registrar decisiones","Llevé un registro vivo de decisiones, propuestas y preguntas abiertas para la PO, con las inconsistencias que detecté en la documentación (por ejemplo, la cantidad de pantallas y el nombre del producto)."],
     ["Diseñar con revisiones semanales","Cada semana entregué un conjunto de pantallas con estados, variantes y notas de handoff, y ajusté según la revisión de la PO."],
-    ["Construir el design system en paralelo","Los componentes salieron de las pantallas, no al revés."]
-  ],
-  decisiones:[
+    ["Construir el design system en paralelo","Los componentes salieron de las pantallas, no al revés."],
     ["Una tabla que permite decidir a quién contactar","En el listado de progreso propuse mostrar en el tag de ritmo cuántos contenidos lleva atrasados el estudiante (“Atrasado · 6”), para ordenar y priorizar. Las tablas nunca parten la información en dos filas: si no caben, llevan scroll horizontal."],
     ["Un tutor puede tener varios estudiantes","Al agregar un estudiante, el portal detecta si el correo del tutor ya existe y propone vincularlo en vez de duplicarlo. En la carga por CSV, las filas con tutores ya registrados se marcan como advertencias, no como errores."],
-    ["Pagos que reflejan cómo paga cada país","Diseñé el resumen de pago con pasarelas distintas según el país y un camino de transferencia con comprobante. Resolví los casos borde: cupón de descuento por estudiante, cambio del día de pago cuando se paga atrasado, y transferencias con monto menor (se abona y se paga la diferencia) o mayor (se devuelve el sobrante)."],
+    ["Pagos que reflejan cómo paga cada país","Diseñé el resumen de pago con pasarelas distintas según el país y un camino de transferencia con comprobante. Resolví los casos borde: cupón de descuento por estudiante, cambio del día de pago cuando se paga atrasado, y transferencias con monto menor o mayor al total."],
     ["Estados que no dependen solo del color","Los tags de pago y de ritmo comparten colores de alerta, así que los diferencié también por forma y texto, para que se entiendan en la misma fila."],
     ["Feedback con un criterio claro","Un Toast solo para una acción que la persona está haciendo en ese momento; una actualización automática aparece como Message en la página, con el nombre del pago afectado."],
-    ["Contenido pensado para un administrador, no para un alumno","En el temario curricular y en los cursos adicionales quité elementos de alumno (ejercicios, avance por contenido) y diseñé un visor por unidad que soporta unidades con muchos contenidos sin acordeones gigantes."]
+    ["Un visor por unidad para el temario curricular","Diseñé un visor por unidad que soporta unidades con muchos contenidos sin acordeones gigantes."]
   ],
   pantallas:[["Carga masiva","Revisión de 24 filas con advertencias y errores antes de crear a los estudiantes"],["Alta con tutor registrado","El portal detecta el correo y propone vincular al tutor en vez de duplicarlo"],["Pago por transferencia","Monto exacto, datos bancarios y comprobante"]],
   desafio:["Era la primera vez que trabajaba con PrimeVue y Tailwind: tenía que diseñar dentro de sus reglas, sin inventar componentes que ya existen en la librería.","Sostener un diseño claro con datos densos, varios países y monedas, y reglas de negocio que se iban precisando."],
@@ -515,14 +513,10 @@ document.getElementById("proyectos").innerHTML = proyectos.map(p => {
           <div class="bloque rosa"><p class="etiqueta">Objetivo</p>${lista(p.objetivo)}</div>
           <div class="bloque durazno"><p class="etiqueta">Mi rol</p>${lista(p.rol)}</div>
         </div>
-        <h3 class="h-seccion">${p.decisiones ? "Proceso" : "Proceso y decisiones clave"}</h3>
+        <h3 class="h-seccion">Proceso y decisiones clave</h3>
         <div class="bloques3">
           ${p.pasos.map((s,i)=>`<div class="bloque claro paso"><span class="num">${i+1}</span><h4>${esc(s[0])}</h4><p>${esc(s[1])}</p></div>`).join("")}
         </div>
-        ${p.decisiones ? `<h3 class="h-seccion">Decisiones de diseño</h3>
-        <div class="bloques3">
-          ${p.decisiones.map(s=>`<div class="bloque claro paso"><h4>${esc(s[0])}</h4><p>${esc(s[1])}</p></div>`).join("")}
-        </div>` : ""}
         ${n ? `<h3 class="h-seccion">Pantallas</h3>
         <div class="${n===2?'bloques2':'bloques3'}">
           ${p.pantallas.map((s,i)=>`<div class="pantalla">${slot(p.id+"-"+(i+1),s[0])}<p class="pt">${esc(s[0])}</p><p class="pd">${esc(s[1])}</p></div>`).join("")}
