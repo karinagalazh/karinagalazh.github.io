@@ -260,7 +260,7 @@ dialog.visor .cerrar-visor{width:44px;height:44px;border-radius:50%;border:0;bac
           <div class="skills-lista">
             <div class="skill"><h3><span class="ast">✱</span>Product design end-to-end</h3><p>Arquitectura de información, user flows, wireframes y UI para B2B SaaS, marketplaces y back-office.</p></div>
             <div class="skill"><h3><span class="ast">✱</span>Datos y dashboards</h3><p>Diseño de visualizaciones de CSAT, NPS y CES en el módulo de encuestas de una aplicación B2B para restaurantes.</p></div>
-          <div class="skill"><h3><span class="ast">✱</span>Design systems</h3><p>UI Kits desde cero y sistemas extendidos sobre la base de otros equipos. Hoy construyo en Figma el design system de una plataforma educativa (Wited), alineado con los tokens del código.</p></div>
+          <div class="skill"><h3><span class="ast">✱</span>Design systems</h3><p>UI Kits desde cero y sistemas extendidos sobre la base de otros equipos. Construí en Figma el design system de una plataforma educativa (Wited), alineado con los tokens del código.</p></div>
             <div class="skill"><h3><span class="ast">✱</span>Diseño con IA</h3><p>Claude Design, Claude y Figma MCP para prototipar, construir componentes y documentar decisiones. La curaduría y la validación del diseño son mías.</p></div>
             <div class="skill"><h3><span class="ast">✱</span>Lenguaje de producto</h3><p>Terminología y contenido consistentes entre superficies.</p></div>
           </div>
@@ -354,6 +354,41 @@ const proyectos = [
   aprendizajes:["En plataformas con múltiples roles, el lenguaje del producto es tan crítico como la interfaz.","Trabajar con reglas de negocio que evolucionan en tiempo real exige documentación viva y comunicación constante con el equipo de producto.","Diseñar por sprints, una superficie a la vez, requiere volver atrás con criterio: la trazabilidad de decisiones es lo que permite ajustar una parte ya cerrada sin rediseñarla."]
 },
 {
+  id:"wited", meta:"B2B SaaS · Design system · Freelance", nombre:"Wited", bajada:"Portal de Microacademias para gestionar estudiantes, progreso y pagos", sinPortada:true,
+  thumb:"wited-portada",
+  resumen:"Portal para que las microacademias gestionen progreso, estudiantes y pagos en varios países, con design system sobre PrimeVue.",
+  tldr:[
+    ["Rol","Product Designer UX/UI freelance: flujos de producto, design system y documentación para desarrollo."],
+    ["Qué hice","Portal web de punta a punta (progreso, alta de estudiantes, pagos para varios países) y design system en Figma sobre PrimeVue y Tailwind."],
+    ["Duración","Noviembre – diciembre 2026, con la Product Owner de Wited; el desarrollo se coordinó a través de ella."]
+  ],
+  testimonio:null,
+  contexto:"Wited es un colegio online con servicio de reforzamiento. Trabaja con microacademias aliadas en varios países de Latinoamérica: minicolegios que acompañan a grupos reducidos de estudiantes para que obtengan una certificación de Estados Unidos. Todo debe quedar completo antes del 1 de octubre; si no, el estudiante pierde la certificación de ese año.",
+  problema:"Hasta ahora, Wited extraía y enviaba a mano los reportes de progreso, notas y pagos. El portal busca que cada microacademia se autogestione, con datos densos (notas, avance, estados de pago), distintos países y monedas, y reglas de negocio que se iban precisando durante el diseño.",
+  objetivo:["¿A qué estudiante tengo que contactar hoy?","¿Quién tiene un pago por vencer o vencido?","¿Cómo agrego estudiantes y cómo los pago?"],
+  rol:["Product Designer UX/UI (freelance), con la Product Owner de Wited como contraparte.","Flujos de producto para web de escritorio: inicio con indicadores, progreso y ficha del estudiante, alta de estudiantes (uno a uno y por CSV), pagos con historial, temario curricular, configuración y acceso.","Design system en Figma sobre PrimeVue (tema Lara) y Tailwind, y documentación para desarrollo.","Herramientas: Figma, Claude Design, Claude y Figma MCP."],
+  pasos:[
+    ["Entender el sistema antes de diseñar","Partí por la definición funcional y las notas del kickoff, y armé un mapa de pantallas y pasos para acordar el camino principal de cada flujo."],
+    ["Registrar decisiones","Llevé un registro vivo de decisiones, propuestas y preguntas abiertas para la PO, con las inconsistencias que detecté en la documentación (por ejemplo, la cantidad de pantallas y el nombre del producto)."],
+    ["Diseñar con revisiones semanales","Cada semana entregué un conjunto de pantallas con estados, variantes y notas de handoff, y ajusté según la revisión de la PO."],
+    ["Construir el design system en paralelo","Los componentes salieron de las pantallas, no al revés."]
+  ],
+  decisiones:[
+    ["Una tabla que permite decidir a quién contactar","En el listado de progreso propuse mostrar en el tag de ritmo cuántos contenidos lleva atrasados el estudiante (“Atrasado · 6”), para ordenar y priorizar. Las tablas nunca parten la información en dos filas: si no caben, llevan scroll horizontal."],
+    ["Un tutor puede tener varios estudiantes","Al agregar un estudiante, el portal detecta si el correo del tutor ya existe y propone vincularlo en vez de duplicarlo. En la carga por CSV, las filas con tutores ya registrados se marcan como advertencias, no como errores."],
+    ["Pagos que reflejan cómo paga cada país","Diseñé el resumen de pago con pasarelas distintas según el país y un camino de transferencia con comprobante. Resolví los casos borde: cupón de descuento por estudiante, cambio del día de pago cuando se paga atrasado, y transferencias con monto menor (se abona y se paga la diferencia) o mayor (se devuelve el sobrante)."],
+    ["Estados que no dependen solo del color","Los tags de pago y de ritmo comparten colores de alerta, así que los diferencié también por forma y texto, para que se entiendan en la misma fila."],
+    ["Feedback con un criterio claro","Un Toast solo para una acción que la persona está haciendo en ese momento; una actualización automática aparece como Message en la página, con el nombre del pago afectado."],
+    ["Contenido pensado para un administrador, no para un alumno","En el temario curricular y en los cursos adicionales quité elementos de alumno (ejercicios, avance por contenido) y diseñé un visor por unidad que soporta unidades con muchos contenidos sin acordeones gigantes."]
+  ],
+  pantallas:[],
+  desafio:["Era la primera vez que trabajaba con PrimeVue y Tailwind: tenía que diseñar dentro de sus reglas, sin inventar componentes que ya existen en la librería.","Sostener un diseño claro con datos densos, varios países y monedas, y reglas de negocio que se iban precisando."],
+  solucion:["Variables de color en modo claro y oscuro, tipografía, espaciado y radios, con los mismos nombres que el CSS del equipo, que fue la fuente de verdad.","Componentes con variantes y estados completos (por ejemplo, botones con todos sus tamaños, íconos y estados de foco).","Documentación de cada componente para desarrollo, con los componentes sin uso movidos a un espacio de deprecados.","Guía de voz y tono para mantener un solo lenguaje en errores, avisos y confirmaciones."],
+  impacto:["Portal diseñado de punta a punta: inicio con indicadores, progreso y ficha del estudiante, alta de estudiantes (uno a uno y por CSV), pagos con historial, temario curricular, configuración y acceso.","Flujos de pago para varios países, con pasarelas, transferencia con comprobante y cupones.","Design system con variables nombradas igual que el CSS del equipo, y más de 50 registros de decisiones, cambios y handoffs."],
+  ia:["Usé Claude Design, Claude y Figma MCP para prototipar, construir componentes y documentar decisiones. Yo definí las reglas, curé cada resultado y validé que respetara el sistema y la documentación."],
+  aprendizajes:["Con documentación en evolución, lo más valioso fue dejar cada decisión registrada y cada duda convertida en una pregunta concreta con una propuesta. Eso mantuvo las revisiones cortas y evitó rehacer pantallas.","Aprendí a trabajar con frameworks: entendí cómo se organizan los componentes de PrimeVue y cómo Tailwind define espaciado, tipografía y color. Con eso diseñé con los mismos componentes y reglas que usa el equipo de desarrollo, nombré las variables igual que en su CSS y evité crear componentes que ya existían en la librería."]
+},
+{
   id:"ayreviews", meta:"B2B SaaS · Datos · IA", nombre:"Ayreviews", bajada:"Módulo de encuestas y feedback",
   thumb:"ayreviews-portada",
   resumen:"Módulo de encuestas end-to-end, con dashboard de CSAT, NPS y CES y funcionalidades con IA.",
@@ -439,10 +474,10 @@ const slot = (key, label, extra="") => IMG[key]
   ? `<button type="button" class="zoom img-slot ${extra}" data-src="${IMG[key]}" data-label="${esc(label)}" aria-label="Ampliar imagen: ${esc(label)}"><img src="${IMG[key]}" alt="${esc(label)}" loading="lazy"></button>`
   : `<div class="vacio img-slot ${extra}">Imagen pendiente · ${esc(label)}</div>`;
 
-/* Índice: los 4 proyectos de un vistazo */
+/* Índice: los proyectos de un vistazo */
 document.getElementById("indice").innerHTML = proyectos.map(p => `
   <a class="mini" href="#${p.id}" data-abrir="${p.id}" data-goatcounter-click="indice-${p.id}" data-goatcounter-title="Tarjeta del índice: ${esc(p.nombre)}">
-    <div class="thumb">${IMG[p.thumb] ? `<img src="${IMG[p.thumb]}" alt="" loading="lazy">` : ""}</div>
+    ${IMG[p.thumb] ? `<div class="thumb"><img src="${IMG[p.thumb]}" alt="" loading="lazy"></div>` : ""}
     <p class="meta">${esc(p.meta)}</p>
     <h3>${esc(p.nombre)}</h3>
     <p class="res">${esc(p.resumen)}</p>
@@ -476,19 +511,24 @@ document.getElementById("proyectos").innerHTML = proyectos.map(p => {
           <div class="bloque rosa"><p class="etiqueta">Objetivo</p>${lista(p.objetivo)}</div>
           <div class="bloque durazno"><p class="etiqueta">Mi rol</p>${lista(p.rol)}</div>
         </div>
-        <h3 class="h-seccion">Proceso y decisiones clave</h3>
+        <h3 class="h-seccion">${p.decisiones ? "Proceso" : "Proceso y decisiones clave"}</h3>
         <div class="bloques3">
           ${p.pasos.map((s,i)=>`<div class="bloque claro paso"><span class="num">${i+1}</span><h4>${esc(s[0])}</h4><p>${esc(s[1])}</p></div>`).join("")}
         </div>
-        <h3 class="h-seccion">Pantallas</h3>
+        ${p.decisiones ? `<h3 class="h-seccion">Decisiones de diseño</h3>
+        <div class="bloques3">
+          ${p.decisiones.map(s=>`<div class="bloque claro paso"><h4>${esc(s[0])}</h4><p>${esc(s[1])}</p></div>`).join("")}
+        </div>` : ""}
+        ${n ? `<h3 class="h-seccion">Pantallas</h3>
         <div class="${n===2?'bloques2':'bloques3'}">
           ${p.pantallas.map((s,i)=>`<div class="pantalla">${slot(p.id+"-"+(i+1),s[0])}<p class="pt">${esc(s[0])}</p><p class="pd">${esc(s[1])}</p></div>`).join("")}
-        </div>
+        </div>` : ""}
         <div class="bloques3">
           <div class="bloque durazno"><p class="etiqueta">Desafío</p>${lista(p.desafio)}</div>
           <div class="bloque durazno"><p class="etiqueta">Solución</p>${lista(p.solucion)}</div>
           <div class="bloque naranja"><p class="etiqueta">Impacto</p>${lista(p.impacto)}</div>
         </div>
+        ${p.ia ? `<div class="bloque durazno"><p class="etiqueta">Cómo usé IA</p>${lista(p.ia)}</div>` : ""}
         <div class="bloque rosa"><p class="etiqueta">Aprendizajes</p>${lista(p.aprendizajes)}</div>
       </div>
     </details>
